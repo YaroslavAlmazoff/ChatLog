@@ -34,14 +34,14 @@ router.post("/verify", async (req, res) => {
   }
 });
 
-router.post("/update-settings", auth, async (req, res) => {
-  try {
-    await update(req, res);
-  } catch (e) {
-    console.log(e);
-    res.status(500).json({ message: e.message });
-  }
-});
+// router.post("/update-settings", auth, async (req, res) => {
+//   try {
+//     await update(req, res);
+//   } catch (e) {
+//     console.log(e);
+//     res.status(500).json({ message: e.message });
+//   }
+// });
 
 router.post("/refresh", async (req, res) => {
   try {

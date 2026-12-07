@@ -17,9 +17,16 @@ router.post("/new-event", (req, res) => {
     console.log(e);
   }
 });
-router.get("/new-token/:token/:id", (req, res) => {
+router.get("/new-token/:token", (req, res) => {
   try {
     AstroController.newToken(req, res);
+  } catch (e) {
+    console.log(e);
+  }
+});
+router.post("/update-settings", (req, res) => {
+  try {
+    AstroController.updateNotificationSettings(req, res);
   } catch (e) {
     console.log(e);
   }

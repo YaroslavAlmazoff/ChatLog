@@ -109,24 +109,31 @@ class AstroController {
   async newToken(req, res) {
     try {
       const token = req.params.token;
-      const userId = req.params.id;
       const existing = await AstroNotificationToken.findOne({ token });
-      if (!!existing && !existing.userId) {
-        existing.userId = userId;
-        await existing.save();
-      }
 
       if (existing) {
         return res.json({ message: "success!" });
       }
 
-      await AstroNotificationToken.create({ token, userId });
+      await AstroNotificationToken.create({ token });
       return res.json({ message: "success!" });
     } catch (err) {
       console.error(err);
       return res.status(500).json({ message: "error" });
     }
   }
+
+  async updateNotificationSettings(req, res) {
+    const { notificationSettings, token } = req.body;
+    const existing = await AstroNotificationToken.findOne({ token });
+    if (!existing) {
+      await AstroNotificationToken.create({ token, notificationSettings });
+    }
+    existing.notificationSettings = notificationSettings;
+    await existing.save();
+    return res.json({ message: "success!" });
+  }
+
   async startNotifications() {
     await updateUpcomingStatus();
   }
